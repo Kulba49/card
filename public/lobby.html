@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة ورق - التجهيز</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lobby.css">
+</head>
+<body>
+    <div class="lobby-container">
+        <div class="sidebar">
+            <div class="friends-section">
+                <h2>الأصدقاء</h2>
+                <div class="friend-actions">
+                    <button id="add-friend-btn">إضافة صديق</button>
+                    <button id="inbox-btn">البريد</button>
+                </div>
+                <ul id="friends-list">
+                    </ul>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <div class="profile" id="player-profile">
+                    <img id="profile-pic" src="/default-profile.png" alt="صورة اللاعب">
+                    <div class="profile-info">
+                        <p id="player-name">الاسم</p>
+                        <p id="player-id">ID: 1</p>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button id="create-room-btn">إنشاء غرفة</button>
+                    <button id="join-room-btn">دخول غرفة</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="public-rooms-section">
+            <h2>الغرف العامة</h2>
+            <ul id="rooms-list">
+                </ul>
+        </div>
+    </div>
+
+    <div id="profile-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>بروفايل اللاعب</h3>
+            <img id="modal-profile-pic" src="/default-profile.png" alt="صورة اللاعب">
+            <p>الاسم: <span id="modal-player-name"></span></p>
+            <p>ID: <span id="modal-player-id"></span></p>
+            <div class="edit-profile-section">
+                <div class="input-group">
+                    <label for="new-username">اسم جديد:</label>
+                    <input type="text" id="new-username" placeholder="اسم جديد">
+                </div>
+                <div class="input-group">
+                    <label for="new-profile-picture">صورة جديدة:</label>
+                    <input type="file" id="new-profile-picture" accept="image/*">
+                </div>
+                <button id="save-profile-btn">حفظ التغييرات</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="inbox-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>البريد الوارد</h3>
+            <ul id="inbox-list">
+                </ul>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="lobby.js"></script>
+</body>
+</html>

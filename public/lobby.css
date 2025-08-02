@@ -1,0 +1,227 @@
+body {
+    background-color: #2c3e50;
+    font-family: 'Arial', sans-serif;
+    color: #ecf0f1;
+    margin: 0;
+}
+
+.lobby-container {
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr; /* ثلاث أعمدة: الشريط الجانبي، المحتوى الرئيسي، وقائمة الغرف */
+    gap: 20px;
+    padding: 20px;
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+/* التخطيط العام */
+.sidebar, .main-content, .public-rooms-section {
+    background-color: #34495e;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-y: auto; /* لجعل القوائم قابلة للتمرير إذا كانت طويلة */
+}
+
+/* تنسيق الشريط الجانبي (الأصدقاء والبريد) */
+.sidebar {
+    grid-column: 1 / 2; /* يضع الشريط في العمود الأول */
+}
+
+.friends-section h2, .inbox-section h2 {
+    border-bottom: 2px solid #2980b9;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.friend-actions {
+    margin-top: 15px;
+}
+
+.friend-actions button {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* تنسيق المنطقة الرئيسية (البروفايل والأزرار) */
+.main-content {
+    grid-column: 2 / 3; /* يضع المحتوى الرئيسي في العمود الثاني */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    background-color: #2c3e50;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.profile:hover {
+    background-color: #1a242f;
+}
+
+.profile img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid #3498db;
+    margin-left: 15px; /* تم تعديل الاتجاه للغة العربية */
+}
+
+.profile-info {
+    text-align: right;
+}
+
+.profile-info p {
+    margin: 0;
+}
+
+.profile-info #player-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.actions button {
+    margin-right: 10px; /* تم تعديل الاتجاه للغة العربية */
+    padding: 10px 20px;
+    background-color: #2980b9;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.actions button:hover {
+    background-color: #1f6b9c;
+}
+
+/* تنسيق قائمة الغرف العامة */
+.public-rooms-section {
+    grid-column: 3 / 4; /* يضع الغرف العامة في العمود الثالث */
+}
+
+.public-rooms-section h2 {
+    border-bottom: 2px solid #2980b9;
+    padding-bottom: 10px;
+}
+
+#rooms-list {
+    list-style: none;
+    padding: 0;
+}
+
+#rooms-list li {
+    background-color: #2c3e50;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#rooms-list li button {
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#rooms-list li button:hover {
+    background-color: #27ae60;
+}
+
+/* تنسيق النوافذ المنبثقة (Modals) */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+    padding-top: 60px;
+}
+
+.modal-content {
+    background-color: #34495e;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px; /* تحديد أقصى عرض */
+    border-radius: 10px;
+    text-align: right;
+    position: relative;
+}
+
+.close-btn {
+    color: #aaa;
+    float: left; /* تم تعديل الاتجاه للغة العربية */
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover, .close-btn:focus {
+    color: #ecf0f1;
+    text-decoration: none;
+}
+
+.edit-profile-section {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.edit-profile-section .modal-profile-pic {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid #2ecc71;
+    margin-bottom: 15px;
+}
+
+.edit-profile-section .input-group {
+    width: 100%;
+    margin-bottom: 15px;
+    text-align: right;
+}
+
+.edit-profile-section .input-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.edit-profile-section .input-group input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #555;
+    background-color: #2c3e50;
+    color: #ecf0f1;
+}
+
+.edit-profile-section button {
+    width: 50%;
+}

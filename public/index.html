@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة ورق - الدخول</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container">
+        <h1>مرحباً بك!</h1>
+        <p>ابدأ رحلتك في عالم الأوراق</p>
+        <form id="login-form">
+            <div class="input-group">
+                <label for="username">اسم اللاعب:</label>
+                <input type="text" id="username" required>
+            </div>
+            <div class="input-group">
+                <label for="profile-picture">صورة اللاعب (اختياري):</label>
+                <input type="file" id="profile-picture" accept="image/*">
+            </div>
+            <button type="submit">ابدأ</button>
+        </form>
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>

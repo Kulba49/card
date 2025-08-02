@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة ورق - الغرفة</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="room.css">
+</head>
+<body>
+    <div class="room-container">
+
+        <div class="game-area">
+            <div class="game-table">
+                <div id="deck" class="card-back"><span>سحب</span></div>
+                <div id="pile" class="card-pile"></div>
+            </div>
+
+            <div class="player-area">
+                <div class="player-money-section">
+                    <h2>مالك</h2>
+                    <div id="player-money" class="card-list">
+                        </div>
+                </div>
+                <div class="player-hand-section">
+                    <h2>أوراقك</h2>
+                    <div id="player-hand" class="card-list">
+                        </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <h1 id="room-title">الغرفة</h1>
+            <div class="room-info">
+                <h2>قائمة اللاعبين</h2>
+                <ul id="players-list">
+                    </ul>
+            </div>
+            <div class="friends-invite-section">
+                <h2>دعوة الأصدقاء</h2>
+                <ul id="friends-list-invite">
+                    </ul>
+            </div>
+        </div>
+
+        <div class="room-footer">
+            <button id="start-game-btn" style="display: none;">ابدأ اللعبة</button>
+            <button id="leave-room-btn">مغادرة الغرفة</button>
+        </div>
+    </div>
+    
+    <div id="status-message" class="status-message"></div>
+
+    <audio id="play-card-sound" src="/sounds/play-card.mp3" preload="auto"></audio>
+    <audio id="draw-card-sound" src="/sounds/draw-card.mp3" preload="auto"></audio>
+    <audio id="win-sound" src="/sounds/win.mp3" preload="auto"></audio>
+    <audio id="error-sound" src="/sounds/error.mp3" preload="auto"></audio>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="room.js"></script>
+</body>
+</html>
